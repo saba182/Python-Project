@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-top">
+    <a class="top-link" href="{{ url_for('index') }}">Home</a>
+    <a class="top-link" href="{{ url_for('register') }}">Sign Up</a>
+</div>
+
+<div class="page-center">
+    <div class="auth-box">
+        <h2>Login</h2>
+
+        {% if error %}
+            <div class="error-msg">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            {{ form.username(class="field", placeholder="Username") }}
+            {{ form.password(class="field", placeholder="Password") }}
+
+            {{ form.submit(class="btn") }}
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

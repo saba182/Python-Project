@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tourism</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- TOP RIGHT BUTTONS -->
+<div class="auth-top">
+    <a class="top-link" href="{{ url_for('index') }}">Home</a>
+    <a class="top-link" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<!-- HEADER -->
+<header id="pageHeader">
+    <div class="header-content">
+        <h1>Tourism</h1>
+        <p>Specific destinations and attractions around the world.</p>
+    </div>
+</header>
+
+<!-- MENU BUTTON -->
+<button id="toggleButton" type="button" onclick="toggleMenu()">
+    M E N U <span class="menu-arrow">➤</span>
+</button>
+
+<!-- MENU -->
+<nav id="menu">
+    <a href="{{ url_for('flights') }}">F L I G H T S</a>
+    <a href="{{ url_for('routes') }}">R O U T E S</a>
+    <a href="{{ url_for('tourism') }}">T O U R I S M</a>
+    <a href="{{ url_for('guide') }}">G U I D E</a>
+</nav>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+    <section class="card wide-card">
+        <h2>Europe</h2>
+        <ul class="list">
+            <li><strong>Paris, France</strong> — Eiffel Tower, Louvre Museum, Seine River cruises</li>
+            <li><strong>Rome, Italy</strong> — Colosseum, Roman Forum, Vatican City</li>
+            <li><strong>Barcelona, Spain</strong> — Sagrada Família, Park Güell, Mediterranean beaches</li>
+            <li><strong>Amsterdam, Netherlands</strong> — canals, Anne Frank House, Van Gogh Museum</li>
+            <li><strong>Prague, Czech Republic</strong> — Old Town Square, Charles Bridge, Prague Castle</li>
+        </ul>
+    </section>
+
+    <section class="card wide-card">
+        <h2>Asia</h2>
+        <ul class="list">
+            <li><strong>Tokyo, Japan</strong> — Shibuya Crossing, temples, modern city culture</li>
+            <li><strong>Kyoto, Japan</strong> — traditional shrines, bamboo forest, tea houses</li>
+            <li><strong>Bangkok, Thailand</strong> — Grand Palace, floating markets, street food</li>
+            <li><strong>Singapore</strong> — Marina Bay Sands, Gardens by the Bay, clean city design</li>
+            <li><strong>Seoul, South Korea</strong> — Gyeongbokgung Palace, shopping districts, K-culture</li>
+        </ul>
+    </section>
+
+    <section class="card wide-card">
+        <h2>Americas</h2>
+        <ul class="list">
+            <li><strong>New York City, USA</strong> — Times Square, Central Park, Statue of Liberty</li>
+            <li><strong>Los Angeles, USA</strong> — Hollywood, beaches, film studios</li>
+            <li><strong>San Francisco, USA</strong> — Golden Gate Bridge, cable cars, Alcatraz Island</li>
+            <li><strong>Rio de Janeiro, Brazil</strong> — Christ the Redeemer, Copacabana Beach</li>
+            <li><strong>Toronto, Canada</strong> — CN Tower, waterfront, multicultural neighborhoods</li>
+        </ul>
+    </section>
+
+    <section class="card wide-card">
+        <h2>Middle East & Africa</h2>
+        <ul class="list">
+            <li><strong>Dubai, UAE</strong> — Burj Khalifa, modern architecture, desert safaris</li>
+            <li><strong>Petra, Jordan</strong> — ancient city carved into rock</li>
+            <li><strong>Cairo, Egypt</strong> — Pyramids of Giza, Egyptian Museum</li>
+            <li><strong>Cape Town, South Africa</strong> — Table Mountain, coastal scenery</li>
+        </ul>
+    </section>
+
+    <section class="card wide-card">
+        <h2>Tourism Tips by Location</h2>
+        <ul class="list">
+            <li>In major cities, buy public transport passes to save money.</li>
+            <li>Check local dress rules when visiting religious or historic places.</li>
+            <li>Visit popular attractions early in the morning to avoid crowds.</li>
+            <li>Learn basic local greetings — it improves communication and respect.</li>
+            <li>Always check opening hours, especially on holidays.</li>
+        </ul>
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 Explore the World Travel Site</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+const menu = document.getElementById("menu");
+const toggleBtn = document.getElementById("toggleButton");
+let menuOpen = true;
+
+toggleBtn.classList.add("open");
+
+function toggleMenu() {
+    menuOpen = !menuOpen;
+    menu.classList.toggle("closed", !menuOpen);
+    toggleBtn.classList.toggle("open", menuOpen);
+}
+
+const header = document.getElementById("pageHeader");
+header.style.backgroundImage =
+    "url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1950&q=80')";
+</script>
+
+</body>
+</html>

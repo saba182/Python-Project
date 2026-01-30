@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guide</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-top">
+  <a class="top-link" href="{{ url_for('index') }}">Home</a>
+  <a class="top-link" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<header id="pageHeader">
+  <div class="header-content">
+    <h1>Guide for Tourists</h1>
+    <p>Rules, tips, and safety information.</p>
+  </div>
+</header>
+
+<button id="toggleButton" type="button" onclick="toggleMenu()">
+  M E N U <span class="menu-arrow">➤</span>
+</button>
+
+<nav id="menu">
+  <a href="{{ url_for('flights') }}">F L I G H T S</a>
+  <a href="{{ url_for('routes') }}">R O U T E S</a>
+  <a href="{{ url_for('tourism') }}">T O U R I S M</a>
+  <a href="{{ url_for('guide') }}">G U I D E</a>
+</nav>
+
+<div class="content-wrap">
+  <section class="card wide-card">
+    <h2>General Rules</h2>
+    <ul class="list">
+      <li>Always carry identification or a copy of your passport.</li>
+      <li>Respect local laws, culture, and traditions.</li>
+      <li>Follow airport and airline regulations.</li>
+      <li>Keep your personal documents safe at all times.</li>
+      <li>Don’t leave bags unattended in public places.</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>Travel Tips</h2>
+    <ul class="list">
+      <li>Learn basic local phrases to communicate politely.</li>
+      <li>Use official transport and licensed taxis.</li>
+      <li>Avoid carrying too much cash; prefer cards or digital payments.</li>
+      <li>Plan your itinerary ahead to save time and money.</li>
+      <li>Keep photos of important documents on your phone (separately).</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>Health & Safety</h2>
+    <ul class="list">
+      <li>Have travel insurance that covers health and theft.</li>
+      <li>Check vaccination requirements before traveling.</li>
+      <li>Drink bottled water if tap water is unsafe.</li>
+      <li>Keep a basic first-aid kit for emergencies.</li>
+      <li>Know local emergency numbers and hospital locations.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <p>&copy; 2026 Explore the World Travel Site</p>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const toggleBtn = document.getElementById("toggleButton");
+let menuOpen = true;
+toggleBtn.classList.add("open");
+
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  menu.classList.toggle("closed", !menuOpen);
+  toggleBtn.classList.toggle("open", menuOpen);
+}
+
+const header = document.getElementById("pageHeader");
+header.style.backgroundImage =
+  "url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1950&q=80')";
+</script>
+
+</body>
+</html>

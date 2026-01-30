@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flights</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-top">
+  <a class="top-link" href="{{ url_for('index') }}">Home</a>
+  <a class="top-link" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<header id="pageHeader">
+  <div class="header-content">
+    <h1>Flights</h1>
+    <p>All you need to know about flights and destinations.</p>
+  </div>
+</header>
+
+<button id="toggleButton" type="button" onclick="toggleMenu()">
+  M E N U <span class="menu-arrow">➤</span>
+</button>
+
+<nav id="menu">
+  <a href="{{ url_for('flights') }}">F L I G H T S</a>
+  <a href="{{ url_for('routes') }}">R O U T E S</a>
+  <a href="{{ url_for('tourism') }}">T O U R I S M</a>
+  <a href="{{ url_for('guide') }}">G U I D E</a>
+</nav>
+
+<div class="content-wrap">
+
+  <section class="card wide-card">
+    <h2>Popular Airlines</h2>
+    <ul class="list">
+      <li>Delta Airlines — USA</li>
+      <li>Emirates — UAE</li>
+      <li>Turkish Airlines — Turkey</li>
+      <li>Qatar Airways — Qatar</li>
+      <li>Lufthansa — Germany</li>
+      <li>British Airways — United Kingdom</li>
+      <li>Air France — France</li>
+      <li>Singapore Airlines — Singapore</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>Tips for Booking</h2>
+    <ul class="list">
+      <li>Book early for cheaper prices (especially for summer).</li>
+      <li>Compare flights on different websites, not just one.</li>
+      <li>Check baggage rules before paying (carry-on vs checked bags).</li>
+      <li>Morning flights often have fewer delays.</li>
+      <li>Try flexible dates — even 1 day difference can change the price.</li>
+      <li>Use “incognito/private” mode if you feel prices keep changing.</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>Before You Fly</h2>
+    <ul class="list">
+      <li>Check your passport expiry date (many countries require 6+ months validity).</li>
+      <li>Make sure your name on the ticket matches your passport exactly.</li>
+      <li>Download your boarding pass or keep it as a screenshot.</li>
+      <li>Check your terminal and gate — airports can have multiple terminals.</li>
+      <li>Pack chargers, headphones, and any important medicine in your carry-on.</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>Airport Security (Simple Rules)</h2>
+    <ul class="list">
+      <li>Liquids must usually be in small containers and inside a clear bag.</li>
+      <li>Keep electronics easy to reach (some airports ask to scan laptops separately).</li>
+      <li>Wear shoes that are easy to take off if needed.</li>
+      <li>Remove metal items (keys, coins) before the scanner to save time.</li>
+      <li>If you’re unsure about an item, ask staff — it’s faster than getting stopped.</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>During the Flight</h2>
+    <ul class="list">
+      <li>Drink water regularly — cabins are dry and it helps you feel better.</li>
+      <li>Stand up and stretch on longer flights.</li>
+      <li>Keep a light jacket with you — planes can get cold.</li>
+      <li>Chewing gum or swallowing during takeoff/landing can help ear pressure.</li>
+      <li>Set your phone to airplane mode and follow crew instructions.</li>
+    </ul>
+  </section>
+
+  <section class="card wide-card">
+    <h2>If Your Flight Is Delayed</h2>
+    <ul class="list">
+      <li>Check airline messages (email/SMS/app) — they update gates and times quickly.</li>
+      <li>Go to the airline desk early if you need rebooking.</li>
+      <li>Save receipts if the airline tells you to buy food or transport.</li>
+      <li>If you have a connecting flight, ask staff for the best route immediately.</li>
+      <li>Stay calm — being polite usually gets you better help.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Explore the World Travel Site</p>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const toggleBtn = document.getElementById("toggleButton");
+let menuOpen = true;
+toggleBtn.classList.add("open");
+
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  menu.classList.toggle("closed", !menuOpen);
+  toggleBtn.classList.toggle("open", menuOpen);
+}
+
+const header = document.getElementById("pageHeader");
+header.style.backgroundImage =
+  "url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1950&q=80')";
+</script>
+
+</body>
+</html>

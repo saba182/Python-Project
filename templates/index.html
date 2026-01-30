@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore the World</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-top">
+{% if current_user.is_authenticated %}
+<a class="top-link" href="{{ url_for('logout') }}">Logout</a>
+{% else %}
+<a class="top-link" href="{{ url_for('login') }}">Login</a>
+<a class="top-link" href="{{ url_for('register') }}">Sign Up</a>
+{% endif %}
+</div>
+
+<header id="mainHeader">
+  <div class="header-content">
+    <h1>Explore the World</h1>
+    <p>Below you can see the basic overview of our built-in information.</p>
+  </div>
+
+  <button class="arrow left" type="button" onclick="prevSlide()">❮</button>
+  <button class="arrow right" type="button" onclick="nextSlide()">❯</button>
+</header>
+
+<!-- MENU BUTTON: TOP LEFT, JUST BELOW IMAGE -->
+<div style="margin: 8px 0 0 20px;">
+  <button id="toggleButton" type="button" onclick="toggleMenu()">
+    M E N U <span class="menu-arrow">➤</span>
+  </button>
+</div>
+
+<!-- TBC SECTION -->
+<div style="text-align:center; margin:16px 0 8px;">
+  <a href="https://tbcbank.ge/ka/tbc-education" target="_blank"
+     style="font-weight:bold; color:#333; text-decoration:none; display:block;">
+    TBC (Tbilisi Business Centre)
+  </a>
+
+  <a href="https://tbcbank.ge/ka/tbc-education" target="_blank">
+    <img
+      src="{{ url_for('static', filename='images/tbc_logo.png') }}"
+      alt="TBC Logo"
+      style="display:block; margin:6px auto 0; width:220px;"
+    >
+  </a>
+</div>
+
+<nav id="menu">
+  <a href="{{ url_for('flights') }}">F L I G H T S</a>
+  <a href="{{ url_for('routes') }}">R O U T E S</a>
+  <a href="{{ url_for('tourism') }}">T O U R I S M</a>
+  <a href="{{ url_for('guide') }}">G U I D E</a>
+</nav>
+
+<main>
+  <section class="card">
+    <h2>Flights</h2>
+    <p>All you need to know about flights.</p>
+  </section>
+
+  <section class="card">
+    <h2>Routes</h2>
+    <p>Popular travel paths.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tourism</h2>
+    <p>Top destinations worldwide.</p>
+  </section>
+
+  <section class="card">
+    <h2>Guide</h2>
+    <p>Rules and tips for tourists.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Contact Us</strong></p>
+  <p>&copy; © 2026 Explore the World Travel Site
+ </p>
+</footer>
+
+<script>
+const images = [
+  "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1950&q=80",
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80",
+  "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1950&q=80",
+  "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1950&q=80",
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1950&q=80"
+];
+
+let slide = 0;
+const header = document.getElementById("mainHeader");
+header.style.backgroundImage = `url('${images[0]}')`;
+
+function nextSlide() {
+  slide = (slide + 1) % images.length;
+  header.style.backgroundImage = `url('${images[slide]}')`;
+}
+
+function prevSlide() {
+  slide = (slide - 1 + images.length) % images.length;
+  header.style.backgroundImage = `url('${images[slide]}')`;
+}
+
+const menu = document.getElementById("menu");
+const btn = document.getElementById("toggleButton");
+let open = true;
+btn.classList.add("open");
+
+function toggleMenu() {
+  open = !open;
+  menu.classList.toggle("closed", !open);
+  btn.classList.toggle("open", open);
+}
+</script>
+
+</body>
+</html>

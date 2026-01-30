@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Routes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- TOP RIGHT BUTTONS -->
+<div class="auth-top">
+    <a class="top-link" href="{{ url_for('index') }}">Home</a>
+    <a class="top-link" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<!-- HEADER -->
+<header id="pageHeader">
+    <div class="header-content">
+        <h1>Routes</h1>
+        <p>Discover popular travel paths worldwide.</p>
+    </div>
+</header>
+
+<!-- MENU BUTTON -->
+<button id="toggleButton" type="button" onclick="toggleMenu()">
+    M E N U <span class="menu-arrow">➤</span>
+</button>
+
+<!-- MENU -->
+<nav id="menu">
+    <a href="{{ url_for('flights') }}">F L I G H T S</a>
+    <a href="{{ url_for('routes') }}">R O U T E S</a>
+    <a href="{{ url_for('tourism') }}">T O U R I S M</a>
+    <a href="{{ url_for('guide') }}">G U I D E</a>
+</nav>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+    <section class="card wide-card">
+        <h2>Europe</h2>
+        <ul class="list">
+            <li>Rome → Venice → Florence → Milan</li>
+            <li>Paris → Nice → Lyon → Marseille</li>
+            <li>Barcelona → Madrid → Valencia</li>
+            <li>Berlin → Munich → Vienna → Prague</li>
+        </ul>
+    </section>
+
+    <section class="card wide-card">
+        <h2>Asia</h2>
+        <ul class="list">
+            <li>Bangkok → Chiang Mai → Phuket → Singapore</li>
+            <li>Tokyo → Kyoto → Osaka → Hiroshima</li>
+            <li>Seoul → Busan → Jeju Island</li>
+            <li>Delhi → Agra → Jaipur</li>
+        </ul>
+    </section>
+
+    <section class="card wide-card">
+        <h2>Americas</h2>
+        <ul class="list">
+            <li>New York → Boston → Washington D.C.</li>
+            <li>Los Angeles → San Francisco → Las Vegas</li>
+            <li>Toronto → Montreal → Quebec City</li>
+            <li>Rio de Janeiro → São Paulo</li>
+        </ul>
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 Explore the World Travel Site</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+const menu = document.getElementById("menu");
+const toggleBtn = document.getElementById("toggleButton");
+let menuOpen = true;
+
+toggleBtn.classList.add("open");
+
+function toggleMenu() {
+    menuOpen = !menuOpen;
+    menu.classList.toggle("closed", !menuOpen);
+    toggleBtn.classList.toggle("open", menuOpen);
+}
+
+const header = document.getElementById("pageHeader");
+header.style.backgroundImage =
+    "url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1950&q=80')";
+</script>
+
+</body>
+</html>
