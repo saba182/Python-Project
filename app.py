@@ -115,3 +115,8 @@ def init_db():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+from ext import app
+from routes import *
+
+app.run(host='0.0.0.0')
