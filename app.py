@@ -19,24 +19,23 @@ login_manager.init_app(app)
 def load_user(user_id):
     return db.session.get(User, int(user_id))
 
-
 @app.route("/", methods=["GET", "POST"])
 def index():
     form = TravelPostForm()
 
-    if form.validate_on_submit() and current_user.is_authenticated:
-        post = TravelPost()
-        post.category = form.category.data
-        post.title = form.title.data
-        post.content = form.content.data
-        post.author_id = current_user.id
+    if current_user.is_authenticated and form.validate_on_submit():
+        post = TravelPost(
+            category=form.category.data,
+            title=form.title.data,
+            content=form.content.data,
+            author_id=current_user.id
+        )
         db.session.add(post)
         db.session.commit()
         return redirect(url_for("index"))
 
     posts = TravelPost.query.order_by(TravelPost.created_at.desc()).all()
     return render_template("index.html", form=form, posts=posts)
-
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -45,17 +44,16 @@ def register():
 
     form = RegisterForm()
     if form.validate_on_submit():
-        user = User()
-        user.username = form.username.data.strip()
-        user.email = form.email.data.strip().lower()
-        user.password_hash = generate_password_hash(form.password.data)
-
+        user = User(
+            username=form.username.data.strip(),
+            email=form.email.data.strip().lower(),
+            password_hash=generate_password_hash(form.password.data)
+        )
         db.session.add(user)
         db.session.commit()
         return redirect(url_for("login"))
 
     return render_template("register.html", form=form)
-
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -70,11 +68,9 @@ def login():
         if user and check_password_hash(user.password_hash, form.password.data):
             login_user(user)
             return redirect(request.args.get("next") or url_for("index"))
-        else:
-            error = "Incorrect username or password. Please try again."
+        error = "Incorrect username or password. Please try again."
 
     return render_template("login.html", form=form, error=error)
-
 
 @app.route("/logout")
 @login_required
@@ -82,41 +78,30 @@ def logout():
     logout_user()
     return redirect(url_for("index"))
 
-
 @app.route("/flights")
 @login_required
 def flights():
     return render_template("flights.html")
-
 
 @app.route("/routes")
 @login_required
 def routes():
     return render_template("routes.html")
 
-
 @app.route("/tourism")
 @login_required
 def tourism():
     return render_template("tourism.html")
-
 
 @app.route("/guide")
 @login_required
 def guide():
     return render_template("guide.html")
 
-
 @app.route("/init-db")
 def init_db():
     db.create_all()
     return "OK"
 
-
 if __name__ == "__main__":
     app.run(debug=True)
-
-from ext import app
-from routes import *
-
-app.run(host='0.0.0.0')
